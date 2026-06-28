@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simulation NFS - VirtuaLab</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f4f7fc;
+}
+
+.header{
+    background:#0d6efd;
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+
+.card{
+    border-radius:15px;
+}
+
+#resultat{
+    display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>Simulation NFS</h1>
+
+    <p>Numération Formule Sanguine Virtuelle</p>
+
+</div>
+
+<div class="container mt-5">
+
+    <div class="card p-4">
+
+        <h3>Informations du patient</h3>
+
+        <div class="mb-3">
+
+            <label class="form-label">Âge</label>
+
+            <input
+                type="number"
+                id="age"
+                class="form-control"
+                min="1"
+                max="120">
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">Sexe</label>
+
+            <select id="sexe" class="form-control">
+
+                <option value="homme">Homme</option>
+
+                <option value="femme">Femme</option>
+
+            </select>
+
+        </div>
+
+        <button
+            class="btn btn-primary"
+            onclick="simulerNFS()">
+
+            Lancer la simulation
+
+        </button>
+
+    </div>
+
+<div id="progression" style="display:none;" class="mt-4">
+
+    <h4>Analyse en cours...</h4>
+
+    <div class="progress">
+
+        <div
+        id="barre"
+        class="progress-bar progress-bar-striped progress-bar-animated"
+        style="width:0%">
+        0%
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card p-3 mt-4 text-center">
+
+    <h4>Analyse en cours...</h4>
+
+    <canvas id="bloodCanvas" width="400" height="200"
+    style="background:#0b1320; border-radius:10px;">
+    </canvas>
+
+</div>
+
+
+
+
+
+    <div
+        class="card p-4 mt-4"
+        id="resultat">
+
+        <h3>Rapport NFS</h3>
+
+        <table class="table">
+
+            <tr>
+                <th>Paramètre</th>
+                <th>Valeur</th>
+            </tr>
+
+            <tr>
+                <td>Globules rouges</td>
+                <td id="gr"></td>
+            </tr>
+
+            <tr>
+                <td>Globules blancs</td>
+                <td id="gb"></td>
+            </tr>
+
+            <tr>
+                <td>Hémoglobine</td>
+                <td id="hb"></td>
+            </tr>
+
+            <tr>
+                <td>Plaquettes</td>
+                <td id="plt"></td>
+            </tr>
+
+            <tr>
+    <td>Valeurs de référence</td>
+    <td>
+
+        GR : 4.2 - 6.0 M/mm³<br>
+
+        GB : 4000 - 11000 /mm³<br>
+
+        Hb : 12 - 17 g/dL<br>
+
+        Plaquettes : 150000 - 400000 /mm³
+
+    </td>
+</tr>
+
+        </table>
+
+        <div
+            class="alert alert-success"
+            id="interpretation">
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card p-3 mt-4">
+
+    <h3 id="status"></h3>
+
+    <h4>Visualisation des résultats</h4>
+
+    <canvas id="nfsChart"></canvas>
+
+</div>
+
+<script>
+
+function simulerNFS(){
+
+    document.getElementById("progression").style.display="block";
+
+    let barre = document.getElementById("barre");
+
+    let valeur = 0;
+
+    let animation = setInterval(function(){
+
+        valeur += 5;
+
+        barre.style.width = valeur + "%";
+
+        barre.innerHTML = valeur + "%";
+
+        if(valeur >= 100){
+
+            clearInterval(animation);
+
+            genererResultats();
+        }
+
+    },100);
+
+}
+
+function genererResultats(){
+
+    let sexe =
+    document.getElementById("sexe").value;
+
+    let normal =
+    Math.random() < 0.7;
+
+    let gr,hb,gb,plt,interpretation;
+
+    if(normal){
+
+        if(sexe==="homme"){
+
+            gr=(4.8+Math.random()*1).toFixed(2);
+
+            hb=(13+Math.random()*4).toFixed(1);
+
+        }
+
+        else{
+
+            gr=(4.2+Math.random()*1).toFixed(2);
+
+            hb=(12+Math.random()*3).toFixed(1);
+
+        }
+
+        gb=Math.floor(4500+Math.random()*5000);
+
+        plt=Math.floor(180000+Math.random()*180000);
+
+        interpretation =
+        "NFS dans les limites physiologiques normales.";
+
+    }
+
+    else{
+
+        gr=(3.0+Math.random()*1).toFixed(2);
+
+        hb=(8+Math.random()*3).toFixed(1);
+
+        gb=Math.floor(12000+Math.random()*5000);
+
+        plt=Math.floor(100000+Math.random()*50000);
+
+        interpretation =
+        "Anomalies détectées : suspicion d'anémie ou d'infection. Simulation pédagogique uniquement.";
+
+    }
+
+    document.getElementById("gr").innerHTML =
+    gr + " M/mm³";
+
+    document.getElementById("gb").innerHTML =
+    gb + " /mm³";
+
+    document.getElementById("hb").innerHTML =
+    hb + " g/dL";
+
+    document.getElementById("plt").innerHTML =
+    plt + " /mm³";
+
+    document.getElementById("interpretation").innerHTML =
+    interpretation;
+
+    document.getElementById("resultat").style.display =
+    "block";
+
+    afficherGraphique(gr, gb, hb, plt);
+function afficherGraphique(gr, gb, hb, plt){
+
+    const ctx = document.getElementById('nfsChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['GR', 'GB', 'Hb', 'Plaquettes'],
+
+            datasets: [{
+                label: 'Résultats NFS',
+
+                data: [
+                    gr,
+                    gb/1000,
+                    hb,
+                    plt/10000
+                ],
+
+                backgroundColor: [
+                    'blue',
+                    'green',
+                    'orange',
+                    'red'
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+}
+
+}
+
+
+let canvas = document.getElementById("bloodCanvas");
+let ctx = canvas.getContext("2d");
+
+let cells = [];
+
+function createCells(){
+    cells = [];
+    for(let i=0;i<40;i++){
+        cells.push({
+            x: Math.random()*400,
+            y: Math.random()*200,
+            r: 3 + Math.random()*3,
+            dx: (Math.random()-0.5)*2,
+            dy: (Math.random()-0.5)*2
+        });
+    }
+}
+
+function drawCells(){
+
+    ctx.clearRect(0,0,400,200);
+
+    for(let c of cells){
+
+        ctx.beginPath();
+        ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+
+        ctx.fillStyle = "rgba(255,0,0,0.7)";
+        ctx.fill();
+
+        c.x += c.dx;
+        c.y += c.dy;
+
+        if(c.x < 0 || c.x > 400) c.dx *= -1;
+        if(c.y < 0 || c.y > 200) c.dy *= -1;
+    }
+
+    requestAnimationFrame(drawCells);
+}
+
+createCells();
+drawCells();
+
+let statusBox = document.getElementById("status");
+
+if(gr < 4.0 || hb < 11 || gb > 11000){
+    statusBox.innerHTML = "⚠ ANOMALIE DÉTECTÉE";
+    statusBox.style.color = "red";
+}
+else{
+    statusBox.innerHTML = "✓ NFS NORMALE";
+    statusBox.style.color = "green";
+}
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,509 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+.plan-icon{
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid #00D4FF;
+
+    box-shadow:
+    0 0 15px #00D4FF,
+    0 0 30px #00D4FF;
+
+    margin-bottom:20px;
+}
+
+
+.pricing-title{
+
+    text-align:center;
+
+    margin-top:60px;
+}
+
+.pricing-title h1{
+
+    color:#00D4FF;
+
+    font-size:45px;
+
+    text-shadow:
+    0 0 10px #00D4FF,
+    0 0 20px #00D4FF;
+}
+
+.analyse img{
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    margin-bottom:15px;
+
+    border:3px solid #00D4FF;
+}
+
+.payment-icons{
+
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:30px;
+}
+
+.payment-icons img{
+
+width:100px;
+transition:.3s;
+}
+
+.payment-icons img:hover{
+
+transform:scale(1.1);
+}
+
+
+
+
+
+
+
+body{
+    background:
+    linear-gradient(
+    rgba(0,0,0,.75),
+    rgba(0,0,0,.75)),
+    url("images/background.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:15px 50px;
+
+    background:#164E63;
+
+    box-shadow:0 0 15px rgba(0,212,255,.5);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+    object-fit:cover;
+
+    border:3px solid #00D4FF;
+
+    box-shadow:0 0 20px #00D4FF;
+}
+
+.logo h2{
+    color:white;
+}
+
+.navbar ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:.3s;
+}
+
+.navbar a:hover{
+    color:#00D4FF;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+
+    width:90%;
+
+    margin:60px auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:40px;
+}
+
+.hero-text{
+    flex:1;
+}
+
+.hero-text h1{
+    font-size:55px;
+    margin-bottom:25px;
+
+    color:#00D4FF;
+}
+
+.hero-text p{
+    font-size:20px;
+    line-height:1.8;
+}
+
+.hero-text button{
+
+    margin-top:30px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#00D4FF;
+
+    color:black;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.hero-text button:hover{
+    transform:translateY(-4px);
+}
+
+/* ==========================
+   FEATURES
+========================== */
+
+.hero-features{
+
+    flex:1;
+
+    background:rgba(255,255,255,.07);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(0,212,255,.3);
+
+    border-radius:20px;
+
+    padding:30px;
+}
+
+.hero-features ul{
+    list-style:none;
+}
+
+.hero-features li{
+    margin:18px 0;
+    font-size:18px;
+}
+
+/* ==========================
+   PRICING
+========================== */
+
+.pricing{
+
+    width:90%;
+
+    margin:70px auto;
+
+    display:flex;
+    justify-content:center;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+}
+
+.plan{
+
+    width:320px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    border:1px solid rgba(0,212,255,.3);
+
+    transition:.4s;
+}
+
+.plan:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 0 20px #00D4FF,
+    0 0 40px #00D4FF;
+}
+
+.plan h2{
+    color:#00D4FF;
+}
+
+.plan h3{
+
+    margin:20px 0;
+
+    font-size:35px;
+}
+
+.plan ul{
+    list-style:none;
+}
+
+.plan li{
+    margin:15px 0;
+}
+
+.plan button{
+
+    margin-top:20px;
+
+    padding:12px 30px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#00D4FF;
+
+    cursor:pointer;
+
+    font-weight:bold;
+}
+
+.premium{
+
+    transform:scale(1.08);
+
+    border:2px solid #00D4FF;
+}
+
+/* ==========================
+   ANALYSES
+========================== */
+
+.analyses{
+
+    width:90%;
+
+    margin:80px auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+}
+
+.analyse{
+
+    padding:30px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    border:1px solid rgba(0,212,255,.3);
+
+    transition:.3s;
+}
+
+.analyse:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 0 15px #00D4FF;
+}
+
+/* ==========================
+   FAQ
+========================== */
+
+.faq{
+
+    width:80%;
+
+    margin:80px auto;
+}
+
+.faq h2{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    color:#00D4FF;
+}
+
+.question{
+
+    background:rgba(255,255,255,.08);
+
+    padding:20px;
+
+    margin-bottom:15px;
+
+    border-radius:12px;
+
+    border-left:4px solid #00D4FF;
+
+    cursor:pointer;
+}
+
+/* ==========================
+   PAYMENT
+========================== */
+
+.payment{
+
+    text-align:center;
+
+    margin:80px 0;
+}
+
+.payment h2{
+
+    margin-bottom:30px;
+
+    color:#00D4FF;
+}
+
+.cards{
+
+    font-size:28px;
+
+    letter-spacing:3px;
+}
+
+/* ==========================
+   CONTACT
+========================== */
+
+.contact{
+
+    width:80%;
+
+    margin:80px auto;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.08);
+
+    padding:40px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(0,212,255,.3);
+}
+
+.contact h2{
+
+    margin-bottom:20px;
+
+    color:#00D4FF;
+}
+
+.contact p{
+
+    margin:10px 0;
+
+    font-size:18px;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+
+    margin-top:60px;
+
+    text-align:center;
+
+    padding:25px;
+
+    background:#164E63;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:900px){
+
+.hero{
+    flex-direction:column;
+}
+
+.hero-text h1{
+    font-size:38px;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:20px;
+}
+
+.navbar ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+}
